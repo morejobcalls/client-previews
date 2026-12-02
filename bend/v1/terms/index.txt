@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"z1UEx1SxKtuSx6WA7qR9v","p":"/bend/v1","c":["","terms",""],"i":false,"f":[[["",{"children":["terms",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v1/_next/static/css/9473144ad222a6f0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["terms","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
+0:{"P":null,"b":"8zJoiK6Y73uSYo39mnL8e","p":"/bend/v1","c":["","terms",""],"i":false,"f":[[["",{"children":["terms",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v1/_next/static/css/9473144ad222a6f0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["terms","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
 d:I[9766,[],""]
 e:I[8924,[],""]
 f:I[6931,["177","static/chunks/app/layout-e1ddb5a34f786f68.js"],"default"]
@@ -330,7 +330,7 @@ b:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$b"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-c:T5a9c,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+c:T5cb9,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -416,6 +416,14 @@ c:T5a9c,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .phero{position:relative;min-height:420px;display:grid;align-items:end;overflow:hidden;background:var(--ink)}
 .bfd .phero::after{content:"";position:absolute;inset:0;background:rgba(10,12,14,.35)}
 .bfd .phero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.06}
+.bfd .phero-side{display:none}
+@media (min-width:1024px){
+  .bfd .phero-split .phero-bg{display:none}
+  .bfd .phero-split::after{display:none}
+  .bfd .phero-split .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,64px);align-items:center}
+  .bfd .phero-split .phero-side{display:block;aspect-ratio:4/5;width:100%;max-width:440px;justify-self:end;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .bfd .phero-split .phero-side img{width:100%;height:100%;object-fit:cover}
+}
 
 /* blue trust bar (G) with A's condensed numerals */
 .bfd .tbar{background:var(--blue)}

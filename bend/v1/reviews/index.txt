@@ -139,11 +139,11 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"e7NuMGDZ1CRNjg9ooY53P","p":"/bend/v1","c":["","reviews",""],"i":false,"f":[[["",{"children":["reviews",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v1/_next/static/css/9473144ad222a6f0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["reviews","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
+0:{"P":null,"b":"zHi63wMFof7eUPXqZ35Nr","p":"/bend/v1","c":["","reviews",""],"i":false,"f":[[["",{"children":["reviews",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v1/_next/static/css/9473144ad222a6f0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["reviews","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
 d:I[9766,[],""]
 e:I[8924,[],""]
-f:I[6931,["177","static/chunks/app/layout-a6a41de2ee60c9b3.js"],"default"]
-10:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","564","static/chunks/app/reviews/page-b4cc29bf311b4eaa.js"],""]
+f:I[6931,["177","static/chunks/app/layout-e1ddb5a34f786f68.js"],"default"]
+10:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","564","static/chunks/app/reviews/page-37833bdb2148129d.js"],""]
 25:I[4431,[],"ViewportBoundary"]
 27:I[4431,[],"MetadataBoundary"]
 28:"$Sreact.suspense"
@@ -329,7 +329,7 @@ b:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$b"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-c:T5a10,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+c:T5a67,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -541,6 +541,7 @@ c:T5a10,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .team{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:32px;text-align:left;width:100%}
 .bfd .tm{display:grid;gap:10px}
 .bfd .tm .face{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--warm)}
+.bfd .tm .face img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .bfd .tm b{font-size:16px}
 .bfd .tm span{font-size:14px;color:var(--body);margin-top:-8px}
 .bfd .note{font-size:13.5px;color:var(--body);margin-top:18px}

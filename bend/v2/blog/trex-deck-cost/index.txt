@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"UkCKBnf74B8zWrIp_ZLBk","p":"/bend/v2","c":["","blog","trex-deck-cost",""],"i":false,"f":[[["",{"children":["blog",{"children":["trex-deck-cost",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["blog","$L7",{"children":["trex-deck-cost","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
+0:{"P":null,"b":"gBx3Ks10FTctfJ_PTFHTH","p":"/bend/v2","c":["","blog","trex-deck-cost",""],"i":false,"f":[[["",{"children":["blog",{"children":["trex-deck-cost",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["blog","$L7",{"children":["trex-deck-cost","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
 e:I[5321,[],""]
 f:I[4621,[],""]
 10:I[1595,["177","static/chunks/app/layout-ee3f9d2287c7205e.js"],"default"]
@@ -328,7 +328,7 @@ c:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$c"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-d:T6b07,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+d:T6bbd,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -703,6 +703,8 @@ d:T6b07,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .tl.tl-live .tl-i.is-active .n{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.14);box-shadow:0 0 0 6px rgba(40,163,216,.14),0 0 26px rgba(40,163,216,.45)}
 .bfd .tl.tl-live .tl-i b{transition:color .45s ease}
 .bfd .tl.tl-live .tl-i.is-active b{color:var(--blue)}
+.bfd .tl .tl-confetti{display:none}
+.bfd .tl.tl-live .tl-confetti{display:block;position:absolute;left:-40px;top:0;width:calc(100% + 40px);height:100%;pointer-events:none;z-index:3}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$d"}}]
 6:["$","body",null,{"children":[["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-24 text-center","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"That page has moved or never existed"}],["$","p",null,{"className":"mt-3 text-gray-600","children":"Here's where most people were heading:"}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","a",null,{"href":"/services","className":"underline","children":"Services"}],["$","a",null,{"href":"/quote","className":"underline","children":"Get a quote"}],["$","a",null,{"href":"/reviews","className":"underline","children":"Reviews"}],["$","a",null,{"href":"/contact","className":"underline","children":"Contact"}]]}],["$","a",null,{"href":"tel:+15416477086","className":"mt-8 inline-block rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white","children":["Or just call ","+1 541-647-7086"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L10",null,{}]]}]
 7:["$","$1","c",{"children":[null,["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]

@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"6-2M6hcCUxWM3fyBYgJCp","p":"/bend/v2","c":["","blog",""],"i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["blog","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
+0:{"P":null,"b":"vgIHvuWDQhvq8C4zW0nI5","p":"/bend/v2","c":["","blog",""],"i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["blog","$L7",{"children":["__PAGE__","$L8",{},null,false]},null,false]},null,false],"$L9",false]],"m":"$undefined","G":["$a",[]],"s":false,"S":true}
 d:I[5321,[],""]
 e:I[4621,[],""]
 f:I[1595,["177","static/chunks/app/layout-ee3f9d2287c7205e.js"],"default"]
@@ -328,7 +328,7 @@ b:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$b"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-c:T7e87,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+c:T81e4,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -756,6 +756,17 @@ c:T7e87,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
   .bfd .span .seg{grid-template-columns:1fr}.bfd .span .seg i,.bfd .span .seg b,.bfd .span .seg span{grid-column:1;grid-row:auto}
   .bfd .fin{grid-template-columns:1fr}
 }
+/* phone fixes for the inline step media (11 Dec): drawn panels need a taller box, and their <b> text must not pick up the step-title style */
+.bfd .tl-m .doc-h b{display:inline !important;font:700 22px var(--pf) !important;color:var(--ink) !important;margin:0 !important}
+.bfd .tl-m .doc-t b{display:inline-block !important;font:700 13.5px var(--sans) !important;color:#fff !important;margin:0 !important}
+.bfd .tl-m .by b{display:block !important;font:700 14.5px var(--sans) !important;color:#fff !important;margin:0 !important}
+@media (max-width:1000px){
+  .bfd .proc-show .tl-m:has(.art){aspect-ratio:4/5}
+  .bfd .tl-m .art{padding:18px 18px 64px}
+  .bfd .tl-m .art .doc{padding:20px;gap:10px}
+  .bfd .tl-m .art-plan .by{margin-bottom:0}
+}
+@media (max-width:1000px){.bfd .tl-m .doc .doc-l:nth-child(n+5){display:none}.bfd .tl-m .art-est{align-items:start}}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$c"}}]
 6:["$","body",null,{"children":[["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-24 text-center","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"That page has moved or never existed"}],["$","p",null,{"className":"mt-3 text-gray-600","children":"Here's where most people were heading:"}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","a",null,{"href":"/services","className":"underline","children":"Services"}],["$","a",null,{"href":"/quote","className":"underline","children":"Get a quote"}],["$","a",null,{"href":"/reviews","className":"underline","children":"Reviews"}],["$","a",null,{"href":"/contact","className":"underline","children":"Contact"}]]}],["$","a",null,{"href":"tel:+15416477086","className":"mt-8 inline-block rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white","children":["Or just call ","+1 541-647-7086"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$Lf",null,{}]]}]
 7:["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Le",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]

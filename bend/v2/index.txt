@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"MwvK2RDheRQ2yhA8DDlEa","p":"/bend/v2","c":["",""],"i":false,"f":[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["__PAGE__","$L7",{},null,false]},null,false],"$L8",false]],"m":"$undefined","G":["$9",[]],"s":false,"S":true}
+0:{"P":null,"b":"6-2M6hcCUxWM3fyBYgJCp","p":"/bend/v2","c":["",""],"i":false,"f":[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["__PAGE__","$L7",{},null,false]},null,false],"$L8",false]],"m":"$undefined","G":["$9",[]],"s":false,"S":true}
 c:I[5321,[],""]
 d:I[4621,[],""]
 e:I[1595,["177","static/chunks/app/layout-ee3f9d2287c7205e.js"],"default"]
@@ -329,7 +329,7 @@ a:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$a"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-b:T6bbd,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+b:T7e87,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -706,6 +706,57 @@ b:T6bbd,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .tl.tl-live .tl-i.is-active b{color:var(--blue)}
 .bfd .tl .tl-confetti{display:none}
 .bfd .tl.tl-live .tl-confetti{display:block;position:absolute;left:-40px;top:0;width:calc(100% + 40px);height:100%;pointer-events:none;z-index:3}
+
+/* 11 Dec 2026: Process page redesign MOCK (showcase mode, NEXT_PUBLIC_PROCESS_V2=1, review copy only) */
+.bfd .proc-show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start;margin-top:36px}
+.bfd .proc-show .tl{margin-top:0}
+.bfd .proc-show .tl-i{padding-bottom:0;min-height:44vh;align-content:start}
+.bfd .proc-show .tl-i:last-child{min-height:30vh}
+.bfd .proc-show .tl-i b{font-size:28px}
+.bfd .proc-show .tl-i p{font-size:17px}
+.bfd .proc-show .tl-m{display:none}
+.bfd .proc-stage{position:sticky;top:96px;height:min(74vh,640px);border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.bfd .proc-stage .frame{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.bfd .proc-stage .frame.on{opacity:1;transform:none}
+.bfd .proc-stage img,.bfd .tl-m>img{width:100%;height:100%;object-fit:cover;display:block}
+.bfd .proc-stage .cap,.bfd .tl-m .cap{position:absolute;left:16px;bottom:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);background:rgba(14,17,20,.82);backdrop-filter:blur(4px);color:#fff;border-radius:999px;padding:9px 16px;font:700 14px/1.3 var(--sans)}
+.bfd .proc-stage .count{position:absolute;left:16px;top:16px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:700 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.bfd .proc-stage .count b{color:var(--blue)}
+.bfd .art{position:absolute;inset:0;display:grid;place-items:center;padding:28px}
+.bfd .art-est{background:linear-gradient(160deg,#e7f1f6,#f7f6f3)}
+.bfd .art .doc{background:#fff;border-radius:14px;box-shadow:0 24px 50px rgba(3,63,90,.18);padding:26px;width:min(360px,100%);display:grid;gap:12px;transform:rotate(-2deg)}
+.bfd .art .doc-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.bfd .art .doc-h b{font:700 22px var(--pf);color:var(--ink)}.bfd .art .doc-h span{font-size:12px;color:var(--body)}
+.bfd .art .doc-l{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;color:var(--body)}
+.bfd .art .doc-l i{flex:0 0 64px;height:9px;border-radius:5px;background:var(--stone)}
+.bfd .art .doc-t{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--stone);padding-top:12px;font-size:14px;color:var(--ink)}
+.bfd .art .doc-t b{background:var(--blue);color:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px}
+.bfd .art-plan{background:#0d3b55;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;align-content:center;gap:18px}
+.bfd .art-plan svg{width:min(420px,100%);height:auto}
+.bfd .art-plan svg rect,.bfd .art-plan svg line{fill:none;stroke:#fff;stroke-width:2}
+.bfd .art-plan svg .h{stroke-dasharray:6 5;opacity:.6}.bfd .art-plan svg .j{stroke-width:1;opacity:.45}.bfd .art-plan svg .dim{stroke:#7fd0f5;stroke-width:1.5}
+.bfd .art-plan svg text{fill:#fff;font:700 13px var(--sans);letter-spacing:.14em}.bfd .art-plan svg text.s{font-size:10px;opacity:.8}
+.bfd .art-plan .by{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 18px 6px 6px;color:#fff;font-size:13.5px;margin-bottom:44px}
+.bfd .art-plan .by img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.bfd .art-plan .by b{display:block;font-size:14.5px}
+.bfd .span{display:grid;gap:16px;margin-top:32px;max-width:860px}
+.bfd .span .seg{display:grid;grid-template-columns:200px 1fr;gap:6px 20px;align-items:center}
+.bfd .span .seg i{grid-column:2;grid-row:1;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--blue-l));min-width:40px}
+.bfd .span .seg b{grid-column:1;grid-row:1;font:700 18px var(--pf)}
+.bfd .span .seg span{grid-column:2;grid-row:2;font-size:14.5px;color:var(--body)}
+.bfd .fin{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.bfd .fin-n{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bfd .fin-n b{display:block;font:800 clamp(72px,10vw,128px)/.9 var(--cond);color:var(--blue-l)}
+.bfd .fin-n span{color:#cfd4d8;font-size:15px}
+@media (max-width:1000px){
+  .bfd .proc-show{grid-template-columns:1fr}
+  .bfd .proc-stage{display:none}
+  .bfd .proc-show .tl-i{min-height:0;padding-bottom:34px}
+  .bfd .proc-show .tl-i b{font-size:22px}
+  .bfd .proc-show .tl-m{display:block;position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin-bottom:14px;background:var(--ink)}
+  .bfd .span .seg{grid-template-columns:1fr}.bfd .span .seg i,.bfd .span .seg b,.bfd .span .seg span{grid-column:1;grid-row:auto}
+  .bfd .fin{grid-template-columns:1fr}
+}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$b"}}]
 6:["$","body",null,{"children":[["$","$Lc",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-24 text-center","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"That page has moved or never existed"}],["$","p",null,{"className":"mt-3 text-gray-600","children":"Here's where most people were heading:"}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","a",null,{"href":"/services","className":"underline","children":"Services"}],["$","a",null,{"href":"/quote","className":"underline","children":"Get a quote"}],["$","a",null,{"href":"/reviews","className":"underline","children":"Reviews"}],["$","a",null,{"href":"/contact","className":"underline","children":"Contact"}]]}],["$","a",null,{"href":"tel:+15416477086","className":"mt-8 inline-block rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white","children":["Or just call ","+1 541-647-7086"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$Le",null,{}]]}]
 10:T464,{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Bend Fence & Deck","url":"https://www.bendfenceanddeck.com","telephone":"+1-541-647-7086","email":"info@bendfenceanddeck.com","image":"https://www.bendfenceanddeck.com/images/jobs/covered-patio-timber-frame-night.webp","logo":"https://www.bendfenceanddeck.com/images/brand/logo.png","description":"Family-owned fence, deck and covered patio builder serving Central Oregon.","address":{"@type":"PostalAddress","addressRegion":"OR","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Bend, OR"},{"@type":"City","name":"Redmond, OR"},{"@type":"City","name":"Sisters, OR"},{"@type":"City","name":"Sunriver, OR"},{"@type":"City","name":"La Pine, OR"},{"@type":"City","name":"Prineville, OR"},{"@type":"City","name":"Tumalo, OR"},{"@type":"City","name":"Powell Butte, OR"},{"@type":"City","name":"Madras, OR"}],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Oregon Construction Contractors Board license","identifier":"204674"},"makesOffer":{"@type":"Offer","name":"Custom Design Meeting & Free Estimate"}}7:["$","$1","c",{"children":[["$","div",null,{"className":"bfd","children":[["$","header",null,{"className":"hdr","children":[["$","div",null,{"className":"pv","children":"Preview v1 for review. Not live. Forms on this preview do not send."}],["$","div",null,{"className":"util","children":["$","div",null,{"className":"wrap","children":[["$","span",null,{"children":"Serving Bend, Redmond & all of Central Oregon"}],["$","span",null,{"children":["Oregon ","CCB #204674"," · ",["$","a",null,{"href":"tel:+15416477086","children":["$","b",null,{"children":"(541) 647-7086"}]}]]}]]}]}],["$","div",null,{"className":"bar-top","children":["$","div",null,{"className":"wrap top","children":[["$","$Lf",null,{"href":"/","className":"logo","aria-label":"Bend Fence & Deck home","children":["$","img",null,{"src":"/bend/v2/images/brand/logo-light.png","alt":"Bend Fence & Deck","className":"$undefined","loading":"eager","decoding":"async"}]}],["$","nav",null,{"className":"nav","aria-label":"Main","children":[["$","$Lf","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$Lf","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$Lf","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$Lf","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$Lf","/projects/",{"href":"/projects/","children":"Projects"}],["$","$Lf","/about/",{"href":"/about/","children":"About"}]]}],["$","div",null,{"className":"right","children":[["$","a",null,{"className":"tel","href":"tel:+15416477086","children":"(541) 647-7086"}],["$","$Lf",null,{"className":"btn btn-p btn-sm","href":"/contact/","children":"Book a design meeting"}],["$","details",null,{"className":"menu","children":[["$","summary",null,{"aria-label":"Open menu","children":[["$","span",null,{}],["$","span",null,{}],["$","span",null,{}]]}],["$","div",null,{"className":"menu-panel","children":[[["$","$Lf","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$Lf","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$Lf","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$Lf","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$Lf","/projects/",{"href":"/projects/","children":"Projects"}],["$","$Lf","/about/",{"href":"/about/","children":"About"}]],["$","$Lf",null,{"href":"/reviews/","children":"Reviews"}],["$","$Lf",null,{"href":"/contact/","children":"Contact"}],["$","a",null,{"href":"tel:+15416477086","className":"btn btn-p","children":["Call ","(541) 647-7086"]}]]}]]}]]}]]}]}]]}],["$","main",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$10"}}],["$","section",null,{"className":"hero","style":{"paddingBlock":0},"children":[["$","img",null,{"src":"/bend/v2/images/jobs/covered-patio-timber-frame-night.webp","alt":"Timber-frame covered patio lit at dusk among the pines","className":"hero-bg","loading":"eager","decoding":"async"}],["$","div",null,{"className":"wrap","children":"$L11"}]]}],"$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a"]}],"$L1b"]}],null,"$L1c"]}]
@@ -726,5 +777,6 @@ b:T6bbd,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 1c:["$","$L22",null,{"children":["$L23",["$","$L24",null,{"promise":"$@25"}]]}]
 1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 23:null
-25:{"metadata":[["$","title","0",{"children":"Fence & Deck Builder in Bend, OR | Bend Fence & Deck"}],["$","meta","1",{"name":"description","content":"Fences, decks and covered patios built for the High Desert by a family-owned Central Oregon company. Custom design meeting & free estimate. CCB #204674."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://www.bendfenceanddeck.com/"}]],"error":null,"digest":"$undefined"}
+26:I[1165,[],"IconMark"]
+25:{"metadata":[["$","title","0",{"children":"Fence & Deck Builder in Bend, OR | Bend Fence & Deck"}],["$","meta","1",{"name":"description","content":"Fences, decks and covered patios built for the High Desert by a family-owned Central Oregon company. Custom design meeting & free estimate. CCB #204674."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://www.bendfenceanddeck.com/"}],["$","link","4",{"rel":"icon","href":"/bend/v2/favicon.ico","type":"image/x-icon","sizes":"16x16"}],["$","link","5",{"rel":"icon","href":"/bend/v2/icon.png?9b6600379ad79d7b","type":"image/png","sizes":"512x512"}],["$","link","6",{"rel":"apple-touch-icon","href":"/bend/v2/apple-icon.png?6d4c2c0ccbeef997","type":"image/png","sizes":"180x180"}],["$","$L26","7",{}]],"error":null,"digest":"$undefined"}
 21:"$25:metadata"

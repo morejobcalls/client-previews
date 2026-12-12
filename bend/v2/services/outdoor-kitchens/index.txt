@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"UHB5xzDdr1EsLLAjQQDZE","p":"/bend/v2","c":["","services","outdoor-kitchens",""],"i":false,"f":[[["",{"children":["services",{"children":["outdoor-kitchens",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["services","$L7",{"children":["outdoor-kitchens","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
+0:{"P":null,"b":"3MDnZICCRZY_Y_-y6rZ9L","p":"/bend/v2","c":["","services","outdoor-kitchens",""],"i":false,"f":[[["",{"children":["services",{"children":["outdoor-kitchens",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["services","$L7",{"children":["outdoor-kitchens","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
 e:I[5321,[],""]
 f:I[4621,[],""]
 10:I[1595,["177","static/chunks/app/layout-ee3f9d2287c7205e.js"],"default"]
@@ -329,7 +329,7 @@ c:T1ffe,/* vietnamese */
 }
 3:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$c"}}]
 4:["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"}]
-d:T84d2,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
+d:T85c4,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Built to Last) type and layout.
    Inlined in <head> by layout.tsx, same as ds.css. Scoped under .bfd so the
    untouched template pages (blog, legal, thank-you) keep their own look. */
 .bfd{
@@ -778,6 +778,10 @@ d:T84d2,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .dark .trex-note,.bfd .steel .trex-note{color:#cfd4d8}.bfd .dark .trex-note b,.bfd .steel .trex-note b{color:#fff}
 .bfd .trex-band{background:#fff;border-bottom:1px solid var(--stone);padding:18px 0}
 .bfd .ftr .trex{margin-top:12px}.bfd .ftr .trex-chip{padding:8px 12px}.bfd .ftr .trex-chip img{height:28px}
+
+/* 12 Dec 2026 (Jess): home story block. The family photo hangs further off the corner so the deck rail and the truck both show. */
+.bfd .col.col-far{padding:56px 0 0 56px}
+@media (max-width:1000px){.bfd .col.col-far{padding:44px 0 0 32px}}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$d"}}]
 6:["$","body",null,{"children":[["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-24 text-center","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"That page has moved or never existed"}],["$","p",null,{"className":"mt-3 text-gray-600","children":"Here's where most people were heading:"}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","a",null,{"href":"/services","className":"underline","children":"Services"}],["$","a",null,{"href":"/quote","className":"underline","children":"Get a quote"}],["$","a",null,{"href":"/reviews","className":"underline","children":"Reviews"}],["$","a",null,{"href":"/contact","className":"underline","children":"Contact"}]]}],["$","a",null,{"href":"tel:+15416477086","className":"mt-8 inline-block rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white","children":["Or just call ","+1 541-647-7086"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L10",null,{}]]}]
 7:["$","$1","c",{"children":[null,["$","$Le",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lf",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]

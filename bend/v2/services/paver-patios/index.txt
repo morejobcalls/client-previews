@@ -139,10 +139,10 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"3MDnZICCRZY_Y_-y6rZ9L","p":"/bend/v2","c":["","services","paver-patios",""],"i":false,"f":[[["",{"children":["services",{"children":["paver-patios",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5"]}],"$L6"]}]]}],{"children":["services","$L7",{"children":["paver-patios","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
+0:{"P":null,"b":"D-3k7qdFg9ygm0pQ3Sbb-","p":"/bend/v2","c":["","services","paver-patios",""],"i":false,"f":[[["",{"children":["services",{"children":["paver-patios",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/bend/v2/_next/static/css/b46f3f873d35a42c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5",false,false]}],"$L6"]}]]}],{"children":["services","$L7",{"children":["paver-patios","$L8",{"children":["__PAGE__","$L9",{},null,false]},null,false]},null,false]},null,false],"$La",false]],"m":"$undefined","G":["$b",[]],"s":false,"S":true}
 e:I[5321,[],""]
 f:I[4621,[],""]
-10:I[1595,["177","static/chunks/app/layout-ee3f9d2287c7205e.js"],"default"]
+10:I[2089,["177","static/chunks/app/layout-1b233a68aa30f358.js"],"default"]
 11:I[9436,["436","static/chunks/436-eb8d6c9acae323d0.js","53","static/chunks/app/services/paver-patios/page-7502a7c6ad9d9c6b.js"],""]
 18:I[8508,[],"ViewportBoundary"]
 1a:I[8508,[],"MetadataBoundary"]

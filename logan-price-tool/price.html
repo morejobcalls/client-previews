@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Your Dock &amp; See Your Price | Logan Marine</title>
+<meta name="description" content="Pick a Logan Marine dock layout, make it yours, and see your price range in under two minutes. Wilmington, Hampstead, Southport and the Cape Fear coast.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#040c2b; --navy-800:#071640; --navy-700:#0a1f5c; --navy-600:#0f2c86; --glow:#2f6bff;
+  --silver-100:#f4f6fa; --silver-200:#dfe4ee; --silver-400:#aab4c8; --ink:#0a1a4a; --muted:#5b6785;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy-900);color:#fff;font-family:Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.proto{background:#ffd84a;color:#2b2300;font:600 12px/1.3 Jost,sans-serif;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.proto[hidden]{display:none}
+
+/* frame */
+.stage{min-height:100vh;background:
+  radial-gradient(120% 60% at 50% -10%, rgba(47,107,255,.45), transparent 60%),
+  radial-gradient(90% 50% at 50% 110%, rgba(47,107,255,.35), transparent 60%),
+  linear-gradient(180deg,var(--navy-800),var(--navy-900));padding:18px 14px 60px}
+.card{max-width:720px;margin:0 auto;border:1px solid rgba(223,228,238,.35);border-radius:22px;
+  background:linear-gradient(180deg,rgba(10,31,92,.55),rgba(4,12,43,.65));box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 0 0 6px rgba(4,12,43,.5);
+  padding:26px 20px 30px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:-40px;height:120px;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 100%,rgba(47,107,255,.55),transparent 70%)}
+.brand{display:flex;align-items:center;gap:14px;justify-content:center}
+.brand .rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(223,228,238,.6))}
+.brand .rule.r{background:linear-gradient(90deg,rgba(223,228,238,.6),transparent)}
+.brand img{height:62px;width:auto}
+.tagline{text-align:center;font:500 10.5px/1 Jost;letter-spacing:.32em;color:var(--silver-400);margin-top:8px}
+
+h1,.h1{font-family:Cinzel,serif;font-weight:600;text-align:center;letter-spacing:.04em;line-height:1.1}
+h1{font-size:clamp(28px,7vw,46px);margin-top:22px}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;text-align:center;color:var(--silver-200);
+  letter-spacing:.18em;text-transform:uppercase;font-size:clamp(13px,3.4vw,17px);margin-top:12px;line-height:1.5}
+.glowline{height:2px;margin:20px auto;width:70%;background:radial-gradient(closest-side,#7fa6ff,transparent)}
+.lead{text-align:center;color:var(--silver-100);font-weight:300;font-size:16.5px;line-height:1.55;max-width:520px;margin:0 auto}
+.steps3{display:grid;grid-template-columns:1fr 1fr 1fr;margin:24px 0 8px}
+.steps3 div{text-align:center;padding:4px 6px;border-left:1px solid rgba(223,228,238,.25)}
+.steps3 div:first-child{border-left:0}
+.steps3 svg{width:38px;height:38px;margin:0 auto 8px;stroke:#e9edf5}
+.steps3 b{display:block;font:500 12px/1.35 Jost;letter-spacing:.16em;text-transform:uppercase}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:440px;margin:24px auto 0;border:0;border-radius:999px;
+  padding:18px 26px;font:700 19px/1 Cinzel,serif;letter-spacing:.06em;color:var(--ink);
+  background:linear-gradient(180deg,#ffffff 0%,#dfe4ee 45%,#b9c3d6 100%);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 10px 30px rgba(47,107,255,.45)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(223,228,238,.55);box-shadow:none;font:500 15px/1 Jost;letter-spacing:.08em;padding:15px 22px}
+.fine{text-align:center;color:var(--silver-400);font:400 11.5px/1.5 Jost;letter-spacing:.18em;text-transform:uppercase;margin-top:14px}
+
+/* step chrome */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;position:relative;z-index:1}
+.back{background:none;border:0;color:var(--silver-200);font:500 13px Jost;letter-spacing:.1em;text-transform:uppercase;padding:6px 0}
+.back[hidden]{visibility:hidden;display:block}
+.dots{display:flex;gap:6px}
+.dots i{width:26px;height:3px;border-radius:3px;background:rgba(223,228,238,.25)}
+.dots i.on{background:linear-gradient(90deg,#bfd0ff,#ffffff)}
+.q{font-family:Cinzel,serif;font-weight:600;text-align:center;font-size:clamp(21px,5.2vw,30px);letter-spacing:.03em;line-height:1.2;margin-top:12px}
+.qsub{text-align:center;color:var(--silver-200);font-weight:300;margin:8px auto 18px;max-width:500px;line-height:1.5}
+.step{display:none;position:relative;z-index:1}
+.step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* layout cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.lay{background:#fff;border:2px solid transparent;border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-align:left;transition:transform .15s,border-color .15s}
+.lay:hover{transform:translateY(-2px)}
+.lay.on{border-color:#7fa6ff;box-shadow:0 0 0 4px rgba(127,166,255,.35)}
+.lay .pic{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#fff}
+.lay .pic img{max-height:100%;width:auto;object-fit:contain}
+.lay b{display:block;font:600 14px/1.2 Cinzel,serif;letter-spacing:.06em;margin-top:8px}
+.lay span{display:block;font:400 12.5px/1.35 Jost;color:var(--muted);margin-top:3px}
+
+/* chips */
+.chips{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.chips{grid-template-columns:1fr 1fr}}
+.chip{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(223,228,238,.3);
+  border-radius:14px;padding:14px 14px;color:#fff}
+.chip .box{flex:0 0 22px;height:22px;border-radius:6px;border:1.5px solid var(--silver-400);display:flex;align-items:center;justify-content:center}
+.chip.on{background:rgba(127,166,255,.18);border-color:#9db7ff}
+.chip.on .box{background:#fff;border-color:#fff}
+.chip.on .box::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.chip b{display:block;font:500 15.5px/1.25 Jost}
+.chip span{display:block;font:300 13px/1.35 Jost;color:var(--silver-200);margin-top:2px}
+
+/* walk options */
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(223,228,238,.3);border-radius:14px;padding:16px;color:#fff}
+.opt .rad{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid var(--silver-400)}
+.opt.on{background:rgba(127,166,255,.18);border-color:#9db7ff}
+.opt.on .rad{border:6px solid #fff}
+.opt b{display:block;font:500 16px/1.25 Jost}
+.opt span{display:block;font:300 13px/1.35 Jost;color:var(--silver-200);margin-top:2px}
+.photo{border-radius:14px;overflow:hidden;margin:0 0 16px;position:relative}
+.photo img{width:100%;height:170px;object-fit:cover}
+.photo em{position:absolute;left:12px;bottom:10px;font:italic 500 15px 'Cormorant Garamond',serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* form */
+.form{display:grid;gap:12px;max-width:480px;margin:0 auto}
+.form label{font:500 12px/1 Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-200)}
+.form input{width:100%;margin-top:7px;padding:15px 14px;border-radius:12px;border:1px solid rgba(223,228,238,.4);background:rgba(255,255,255,.95);color:var(--ink);font:400 16px Jost}
+.form input:focus{outline:3px solid rgba(127,166,255,.6)}
+.form .hint{font:300 12.5px/1.4 Jost;color:var(--silver-400);margin-top:6px;text-transform:none;letter-spacing:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font:300 12px/1.45 Jost;color:var(--silver-200)}
+.consent input{width:18px;height:18px;margin-top:2px;flex:0 0 18px}
+.err{color:#ffb4b4;font:500 13.5px Jost;text-align:center;min-height:18px}
+
+/* reveal */
+.reveal{background:linear-gradient(180deg,#fff,#eef2f9);color:var(--ink);border-radius:18px;padding:22px 18px;margin-top:6px}
+.reveal .k{font:500 11px/1 Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);text-align:center}
+.reveal h2{font:600 22px/1.2 Cinzel,serif;text-align:center;margin-top:8px;letter-spacing:.03em}
+.reveal .picks{text-align:center;color:var(--muted);font:400 14px/1.45 Jost;margin-top:6px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #d9dfeb;padding:14px 2px}
+.line:first-of-type{margin-top:14px}
+.line .l{font:500 15px/1.3 Jost}
+.line .l small{display:block;font:300 12.5px/1.35 Jost;color:var(--muted);margin-top:2px}
+.line .l{flex:1;min-width:0}
+.line .r{font:600 16px/1.25 Cinzel,serif;white-space:nowrap;text-align:right}
+.line .r.tbd{font:italic 500 16px 'Cormorant Garamond',serif;color:var(--muted)}
+.total{background:var(--navy-800);color:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.total b{font:500 12px/1.2 Jost;letter-spacing:.2em;text-transform:uppercase}
+.total span{font:600 18px/1 Cinzel,serif;white-space:nowrap}
+@media(max-width:400px){.total{flex-direction:column;gap:8px}.total span{font-size:20px}}
+.sent{text-align:center;font:400 13.5px/1.5 Jost;color:var(--muted);margin-top:12px}
+
+.missing{margin-top:22px}
+.missing h3{font:600 clamp(20px,5vw,27px)/1.2 Cinzel,serif;text-align:center;letter-spacing:.02em}
+.missing p{color:var(--silver-100);font-weight:300;line-height:1.6;margin-top:10px;text-align:center}
+.cant{list-style:none;margin:16px auto 0;max-width:520px;display:grid;gap:9px}
+.cant li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(223,228,238,.22);border-radius:12px;padding:12px 14px;font:300 15px/1.45 Jost}
+.cant li b{font-weight:500}
+.cant .n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(127,166,255,.25);display:flex;align-items:center;justify-content:center;font:600 13px Jost}
+.offer{margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid rgba(223,228,238,.35);background:rgba(4,12,43,.6)}
+.offer img{width:100%;height:190px;object-fit:cover}
+.offer .in{padding:18px 18px 22px}
+.offer h4{font:600 20px/1.25 Cinzel,serif;text-align:center}
+.offer p{color:var(--silver-200);font-weight:300;line-height:1.55;text-align:center;margin-top:8px}
+.precall{margin-top:16px;text-align:center;font:400 13.5px/1.5 Jost;color:var(--silver-200);border-top:1px solid rgba(223,228,238,.2);padding-top:14px}
+.precall b{color:#fff;font-weight:500}
+.thanks{display:none;text-align:center;margin-top:14px;font:400 15px/1.5 Jost;color:#cfe0ff}
+.creds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:22px;font:400 11.5px/1.4 Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-400);position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="proto" id="protoBar">PROTOTYPE FOR REVIEW · prices are placeholders until David confirms · nothing is sent anywhere</div>
+
+<div class="stage">
+<div class="card">
+
+  <!-- STEP 0: HERO (David's mockup) -->
+  <section class="step on" data-step="0">
+    <div class="brand"><span class="rule"></span><img src="assets/wordmark-white.png" alt="Logan Marine"><span class="rule r"></span></div>
+    <h1>Your Waterfront.<br>Your Vision.</h1>
+    <p class="sub">Discover what it could cost<br>to bring it to life.</p>
+    <div class="glowline"></div>
+    <p class="lead">Design your ideal waterfront dock and see an instant price range in less than two minutes.</p>
+    <div class="steps3">
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><path d="M6 22h28M9 22v6M31 22v6M14 22v-6h12v6M12 16h16"/><path d="M4 31c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg><b>Choose<br>your layout</b></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><path d="M6 12h28M6 20h28M6 28h28"/><circle cx="26" cy="12" r="3" fill="#0a1f5c"/><circle cx="14" cy="20" r="3" fill="#0a1f5c"/><circle cx="22" cy="28" r="3" fill="#0a1f5c"/></svg><b>Make it<br>yours</b></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke-width="1.6"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M8 13h24M13 19h6M13 25h4M23 21h5v8h-5z"/></svg><b>Reveal<br>your price</b></div>
+    </div>
+    <button class="btn" data-next>See My Price <span aria-hidden="true">&rarr;</span></button>
+    <p class="fine">&#9719; Instant results &nbsp;&bull;&nbsp; Less than 2 minutes</p>
+  </section>
+
+  <!-- STEP 1: LAYOUT (David's Q1) -->
+  <section class="step" data-step="1">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Which layout sparks your interest most?</h2>
+    <p class="qsub">Real plans from our drawing board, named after places on our coast. Pick one. Every dock we build is designed to your lot, so think of this as a starting point.</p>
+    <div class="grid" id="layouts"></div>
+  </section>
+
+  <!-- STEP 2: FEATURES (David's Q3) -->
+  <section class="step" data-step="2">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Make it yours</h2>
+    <p class="qsub">Tap anything you'd want on your <span class="pickName">dock</span>. Nothing here is a commitment.</p>
+    <div class="chips" id="features"></div>
+    <button class="btn" data-next>Continue <span aria-hidden="true">&rarr;</span></button>
+  </section>
+
+  <!-- STEP 3: WALK TO THE WATER (David's Q2, reworked) -->
+  <section class="step" data-step="3">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <div class="photo"><img src="assets/walk-long-marsh.jpg" alt="A Logan Marine access pier crossing the marsh"><em>The walk to the water</em></div>
+    <h2 class="q">How far is your walk to the water?</h2>
+    <p class="qsub">That's your access pier: from your yard, across any marsh, out to water deep enough for a boat. A rough guess is perfect.</p>
+    <div class="opts" id="walk"></div>
+  </section>
+
+  <!-- STEP 4: CONTACT GATE (David's "nobody receives pricing without") -->
+  <section class="step" data-step="4">
+    <div class="top"><button class="back" data-back>&larr; Back</button><div class="dots"></div><span style="width:52px"></span></div>
+    <h2 class="q">Your price is ready</h2>
+    <p class="qsub">Where should we send your Design Sheet? You'll see your range on the next screen, and the full itemized sheet goes to your inbox.</p>
+    <form class="form" id="lead" novalidate>
+      <label>First &amp; last name<input name="name" autocomplete="name" required></label>
+      <label>Mobile phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Property address<input name="address" autocomplete="street-address" required>
+        <div class="hint">So David can pull up your lot on the county map. The street and town is fine.</div></label>
+      <label class="consent"><input type="checkbox" name="consent" required>
+        <span>Yes, Logan Marine can text and email me about my dock, including by automated means. Msg &amp; data rates may apply. Reply STOP to opt out. Consent isn't required to buy.</span></label>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit" style="margin-top:4px">Reveal My Price <span aria-hidden="true">&rarr;</span></button>
+      <p class="fine" style="letter-spacing:.06em;text-transform:none">We never share your information.</p>
+    </form>
+  </section>
+
+  <!-- STEP 5: REVEAL + REOPEN THE LOOP (Joshua's "upsell" page) -->
+  <section class="step" data-step="5">
+    <div class="brand"><span class="rule"></span><img src="assets/wordmark-white.png" alt="Logan Marine" style="height:48px"><span class="rule r"></span></div>
+
+    <div class="reveal" style="margin-top:18px">
+      <p class="k">Your dock, priced</p>
+      <h2 id="rvTitle">Your Ocracoke II</h2>
+      <p class="picks" id="rvPicks"></p>
+      <div class="line"><div class="l">Dock package, installed<small id="rvPkgNote">Platform, floating dock, gangway, pilings + your options</small></div><div class="r" id="rvPkg">$0</div></div>
+      <div class="line"><div class="l">Your walk to the water<small id="rvWalkNote">Access pier, typical range</small></div><div class="r" id="rvWalk">$0</div></div>
+      <div class="line"><div class="l">Power from your house<small>Electrical feeder, depends on the run</small></div><div class="r tbd">specific to your lot</div></div>
+      <div class="total"><b>All-in range</b><span id="rvTotal">$0</span></div>
+      <p class="sent" id="rvSent">Your itemized Design Sheet is on its way to your inbox.</p>
+    </div>
+
+    <div class="missing">
+      <h3>Your number is missing one piece.<br>And it's the one that moves the most.</h3>
+      <p>No calculator can see your lot. These are the things that turn a range into a real number:</p>
+      <ul class="cant">
+        <li><span class="n">1</span><span><b>Your real walk to the water.</b> How far it is across the marsh to water deep enough for a boat.</span></li>
+        <li><span class="n">2</span><span><b>Depth at low tide</b> where the dock ends.</span></li>
+        <li><span class="n">3</span><span><b>What's under the mud.</b> It decides how deep the pilings go.</span></li>
+        <li><span class="n">4</span><span><b>What CAMA allows on your lot:</b> how far out, how wide, how close to your neighbor's line.</span></li>
+        <li><span class="n">5</span><span><b>The power run</b> from your house to the dock.</span></li>
+      </ul>
+    </div>
+
+    <div class="offer">
+      <img src="assets/hero-masonboro.jpg" alt="A covered Logan Marine dock at dusk">
+      <div class="in">
+        <h4>Want the real number?<br>David will draw your dock on your lot.</h4>
+        <p>He pulls your property up on the county map and sketches what fits, to scale and CAMA-compliant, the same way he does for every client. Then sit down with him for a Waterfront Consultation at our office or on your property: see docks we've built, design yours together, and leave with a real quote.</p>
+        <a class="btn" id="bookBtn" href="#" style="text-decoration:none;font-size:17px">Pick a Time With David <span aria-hidden="true">&rarr;</span></a>
+        <button class="btn ghost" id="textBtn" style="margin-top:12px">I'd rather David just text me</button>
+        <p class="thanks" id="textThanks">Done. David will text you shortly from (910) 541-9769.</p>
+        <p class="precall">Heads up: David may call from <b>(910) 541-9769</b> to check a couple of things about your lot. Save the number so you know it's him.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="creds"><span>13 years</span><span>200+ jobs</span><span>Google 4.9&#9733;</span><span>NC License 74511</span><span>2022 SBA Subcontractor of the Year</span></div>
+</div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG — every number below is a PLACEHOLDER until David sends his matrix
+   (asked in BC chat 12/17, line 10617135372). confirmed:true = from David.
+   ===================================================================== */
+var CONFIG = {
+  webhookUrl: '',          // GHL inbound webhook (workflow #010 Price Tool). Empty = prototype, nothing sent.
+  bookingUrl: '#',         // Waterfront Consultation calendar, prefilled with name/phone/email
+  pkgBand: [0.97, 1.10],   // package shown as a range around the line-item sum
+  pierRatePerFt: [260, 380], // PLACEHOLDER $/LF access pier, low-high
+  round: 100
+};
+var LAYOUTS = [
+  {id:'creekside-1', name:'Creekside I',  cls:1, base:24500, confirmed:false, img:'assets/creekside-1.png', blurb:'10x12 platform with a floating dock. The simplest way onto the water.'},
+  {id:'creekside-2', name:'Creekside II', cls:2, base:29800, confirmed:false, img:'assets/creekside-2.png', blurb:'12x18 platform with a 31\u2019 floating dock across the end.'},
+  {id:'ocracoke-2',  name:'Ocracoke II',  cls:2, base:32620, confirmed:true,  img:'assets/ocracoke-2.png',  blurb:'12x18 platform, finger pier, floating dock + boat lift bay.'},
+  {id:'masonboro-2', name:'Masonboro II', cls:2, base:34800, confirmed:false, img:'assets/masonboro-2.png', blurb:'12x18 platform, 6x20 floating dock, boat lift bay. 41\u2019 across.'},
+  {id:'shoreline-2', name:'Shoreline II', cls:2, base:36900, confirmed:false, img:'assets/shoreline-2.png', blurb:'12x18 platform with a 20\u2019 floating dock off the side. 64\u2019 across.'},
+  {id:'hatteras-2',  name:'Hatteras II',  cls:2, base:41200, confirmed:false, img:'assets/hatteras-2.png',  blurb:'12x18 platform, lift bay, and a 6x30 floating dock. 38\u2019 across.'}
+];
+/* [class I price, class II price]. Roof/lift/floater/benches/bar top from David's 12/16 concept image; the rest PLACEHOLDER. */
+var FEATURES = [
+  {id:'roof',    name:'Gazebo roof',                     note:'Shingle roof over the platform', p:[14900,16800], confirmed:true},
+  {id:'metal',   name:'Standing-seam metal roof',        note:'Upgrade over shingle (adds the roof)', p:[3600,4900], confirmed:true, needs:'roof'},
+  {id:'lift',    name:'Boat lift',                        note:'10,000 lb lift', p:[18000,18000], confirmed:true},
+  {id:'floater', name:'Larger floating dock',             note:'8\u2019 wide floater', p:[2000,2400], confirmed:true},
+  {id:'rail',    name:'Railings',                         note:'Around the platform', p:[3500,4500], confirmed:false},
+  {id:'light',   name:'Lighting package',                 note:'For evenings on the water', p:[2800,3400], confirmed:false},
+  {id:'plumb',   name:'Plumbing package',                 note:'Water at the dock, sink and rinse', p:[2200,2600], confirmed:false},
+  {id:'bench',   name:'Built-in benches',                 note:'Under the roof', p:[1500,2400], confirmed:true},
+  {id:'bar',     name:'Bar top',                          note:'Where everybody ends up standing', p:[980,1470], confirmed:true}
+];
+var WALKS = [
+  {id:'short',  name:'Short',               note:'Under 50 feet. Water is close to the yard.', ft:[20,50]},
+  {id:'medium', name:'Medium',              note:'50 to 150 feet. Some marsh to cross.',        ft:[50,150]},
+  {id:'long',   name:'Long marsh crossing', note:'150 feet or more.',                            ft:[150,300]},
+  {id:'unsure', name:'Not sure',            note:'No problem. David will measure it from the county aerial.', ft:[20,300]}
+];
+
+/* ===================================================================== */
+var S = {step:0, layout:null, features:[], walk:null, lead:null};
+var steps = [].slice.call(document.querySelectorAll('.step'));
+var TOTAL_STEPS = 4;
+function $(s){return document.querySelector(s)}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function rnd(n){return Math.round(n/CONFIG.round)*CONFIG.round}
+function layout(){return LAYOUTS.filter(function(l){return l.id===S.layout})[0]}
+function walk(){return WALKS.filter(function(w){return w.id===S.walk})[0]}
+
+function go(n){
+  S.step=n;
+  steps.forEach(function(el){el.classList.toggle('on', +el.dataset.step===n)});
+  [].forEach.call(document.querySelectorAll('.dots'),function(d){
+    d.innerHTML=''; for(var i=1;i<=TOTAL_STEPS;i++){var e=document.createElement('i'); if(i<=n) e.className='on'; d.appendChild(e)}
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  track('step_'+n);
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-next]')) go(S.step+1);
+  if(e.target.closest('[data-back]')) go(Math.max(0,S.step-1));
+});
+
+/* layouts: one tap, auto-advance (Q1 must be zero-thought) */
+LAYOUTS.forEach(function(l){
+  var b=document.createElement('button'); b.className='lay'; b.type='button';
+  b.innerHTML='<div class="pic"><img src="'+l.img+'" alt="'+l.name+' plan" loading="lazy"></div><b>'+l.name+'</b><span>'+l.blurb+'</span>';
+  b.onclick=function(){ S.layout=l.id; [].forEach.call(document.querySelectorAll('.lay'),function(x){x.classList.remove('on')}); b.classList.add('on');
+    [].forEach.call(document.querySelectorAll('.pickName'),function(x){x.textContent=l.name}); setTimeout(function(){go(2)},220); };
+  $('#layouts').appendChild(b);
+});
+/* features: multi-select */
+FEATURES.forEach(function(f){
+  var b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.id=f.id;
+  b.innerHTML='<span class="box"></span><span><b>'+f.name+'</b><span>'+f.note+'</span></span>';
+  b.onclick=function(){
+    var on=S.features.indexOf(f.id)>-1;
+    if(on){ S.features=S.features.filter(function(x){return x!==f.id && !(f.id==='roof' && x==='metal')}); }
+    else { S.features.push(f.id); if(f.needs && S.features.indexOf(f.needs)<0) S.features.push(f.needs); }
+    [].forEach.call(document.querySelectorAll('.chip'),function(c){c.classList.toggle('on',S.features.indexOf(c.dataset.id)>-1)});
+  };
+  $('#features').appendChild(b);
+});
+/* walk: one tap, auto-advance */
+WALKS.forEach(function(w){
+  var b=document.createElement('button'); b.className='opt'; b.type='button';
+  b.innerHTML='<span class="rad"></span><span><b>'+w.name+'</b><span>'+w.note+'</span></span>';
+  b.onclick=function(){ S.walk=w.id; [].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.remove('on')}); b.classList.add('on'); setTimeout(function(){go(4)},220); };
+  $('#walk').appendChild(b);
+});
+
+function price(){
+  var L=layout(), W=walk(), ci=L.cls===1?0:1;
+  var feats=FEATURES.filter(function(f){return S.features.indexOf(f.id)>-1});
+  var sum=L.base+feats.reduce(function(a,f){return a+f.p[ci]},0);
+  var pkg=[rnd(sum*CONFIG.pkgBand[0]), rnd(sum*CONFIG.pkgBand[1])];
+  var pier=[rnd(W.ft[0]*CONFIG.pierRatePerFt[0]), rnd(W.ft[1]*CONFIG.pierRatePerFt[1])];
+  return {layout:L, walk:W, feats:feats, sum:sum, pkg:pkg, pier:pier, total:[pkg[0]+pier[0], pkg[1]+pier[1]],
+    allConfirmed: L.confirmed && feats.every(function(f){return f.confirmed})};
+}
+
+$('#lead').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this, v=function(n){return (f.elements[n].value||'').trim()};
+  var digits=v('phone').replace(/\D/g,''); if(digits.length===11&&digits[0]==='1') digits=digits.slice(1);
+  var err='';
+  if(v('name').split(/\s+/).length<2) err='Please enter your first and last name.';
+  else if(!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) err='Please enter a valid 10-digit mobile number.';
+  else if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))) err='Please enter a valid email so we can send your Design Sheet.';
+  else if(v('address').length<6) err='Please add your property address (street and town is fine).';
+  else if(!f.elements.consent.checked) err='Please check the box so David can text you your details.';
+  $('#err').textContent=err; if(err) return;
+
+  var P=price();
+  S.lead={name:v('name'), phone:digits, email:v('email'), address:v('address')};
+  var payload={
+    source:'price-tool', tags:['price-tool','pt-'+P.layout.id,'pt-walk-'+P.walk.id],
+    full_name:S.lead.name, phone:'+1'+digits, email:S.lead.email, address1:S.lead.address,
+    pt_layout:P.layout.name, pt_features:P.feats.map(function(f){return f.name}).join(', ')||'None',
+    pt_walk:P.walk.name, pt_pkg_range:money(P.pkg[0])+' - '+money(P.pkg[1]),
+    pt_pier_range:money(P.pier[0])+' - '+money(P.pier[1]), pt_total_range:money(P.total[0])+' - '+money(P.total[1]),
+    opportunity_value:Math.round((P.total[0]+P.total[1])/2),
+    page:location.href, utm:Object.fromEntries(new URLSearchParams(location.search))
+  };
+  send(payload);
+  render(P); go(5);
+});
+
+function render(P){
+  var first=S.lead.name.split(/\s+/)[0];
+  $('#rvTitle').textContent=first+', your '+P.layout.name;
+  $('#rvPicks').textContent=P.feats.length? 'With '+P.feats.map(function(f){return f.name.toLowerCase()}).join(', ') : 'Base layout, no options yet';
+  $('#rvPkg').textContent=money(P.pkg[0])+' \u2013 '+money(P.pkg[1]);
+  $('#rvWalk').textContent=money(P.pier[0])+' \u2013 '+money(P.pier[1]);
+  $('#rvWalkNote').textContent= P.walk.id==='unsure' ? 'Wide on purpose: David will measure yours' : P.walk.name+' walk ('+P.walk.ft[0]+'\u2013'+P.walk.ft[1]+' ft), typical range';
+  $('#rvTotal').textContent=money(P.total[0])+' \u2013 '+money(P.total[1]);
+  $('#rvSent').textContent='Your itemized Design Sheet is on its way to '+S.lead.email+'.';
+  var q=new URLSearchParams({first_name:first,last_name:S.lead.name.split(/\s+/).slice(1).join(' '),phone:S.lead.phone,email:S.lead.email,address:S.lead.address});
+  $('#bookBtn').href = CONFIG.bookingUrl==='#' ? '#' : CONFIG.bookingUrl+(CONFIG.bookingUrl.indexOf('?')>-1?'&':'?')+q.toString();
+}
+$('#bookBtn').addEventListener('click',function(e){ track('book_click'); if(CONFIG.bookingUrl==='#'){e.preventDefault(); alertProto('Opens the Waterfront Consultation calendar, prefilled.');} });
+$('#textBtn').addEventListener('click',function(){
+  send({source:'price-tool', intent:'text-me', tags:['pt-text-me'], phone:'+1'+S.lead.phone, email:S.lead.email});
+  this.style.display='none'; $('#textThanks').style.display='block'; track('text_me');
+});
+
+function send(payload){
+  if(!CONFIG.webhookUrl){ console.log('[prototype] would send', payload); return; }
+  try{ fetch(CONFIG.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}); }catch(e){}
+}
+function track(name){ try{ if(window.fbq) fbq('trackCustom','PriceTool_'+name); }catch(e){} }
+function alertProto(msg){ var p=$('#protoBar'); p.textContent='PROTOTYPE: '+msg; setTimeout(function(){p.textContent='PROTOTYPE FOR REVIEW · prices are placeholders until David confirms · nothing is sent anywhere'},2600); }
+if(CONFIG.webhookUrl) $('#protoBar').hidden=true;
+go(0);
+</script>
+</body>
+</html>

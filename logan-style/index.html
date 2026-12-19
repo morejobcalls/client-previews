@@ -18,6 +18,7 @@
 .dir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
 .tag{font:700 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:#1673d6}
 .dir h2{font:700 1.8rem/1.2 Inter;margin:0}
+.rec{background:#f1df00;color:#0b2346;font:700 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:20px}
 .feel{color:#5b6675;margin:0 0 20px}
 .stage{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
 @media(min-width:900px){.stage{grid-template-columns:1fr 250px}}
@@ -66,23 +67,22 @@
 .B .row div{height:90px;background-size:cover;background-position:center}
 .B.m .hero{height:440px}.B.m .hc{display:block;left:16px;right:16px}.B.m h3{font-size:34px}.B.m .cta{display:block;text-align:center;margin-top:16px}.B.m .links span:not(:last-child){display:none}.B.m .nav{padding:14px 16px}.B.m .brand{font-size:14px}
 
-/* ---------- C: Lowcountry Craft ---------- */
-.C{font-family:Inter;background:#f3ece0}
-.C .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;color:#23392f}
-.C .brand{display:flex;align-items:center;gap:10px;font:600 21px Lora}
-.C .brand img{width:34px;border-radius:50%}
-.C .links{font-size:12px;display:flex;gap:18px}
-.C .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:0;min-height:370px}
-.C .hc{padding:46px 34px;display:flex;flex-direction:column;justify-content:center}
-.C .eye{font:italic 500 15px Lora;color:#a0683a}
-.C h3{font:700 40px/1.1 "Playfair Display";color:#23392f;margin:10px 0 14px}
-.C p{font-size:14px;color:#5a5144;margin:0 0 20px}
-.C .b1{align-self:flex-start;background:#23392f;color:#f3ece0;font:600 13px Inter;padding:13px 18px;border-radius:4px}
-.C .b2{margin-top:12px;font:600 13px Inter;color:#a0683a;text-decoration:underline}
-.C .pic{background:url(img/c.webp) center/cover;border-radius:0 0 0 120px}
-.C .strip{display:flex;justify-content:space-around;border-top:1px solid #d9ccb6;color:#23392f;font:500 13px Lora;padding:14px}
-.C.m .grid{grid-template-columns:1fr}.C.m .pic{height:230px;border-radius:0 0 0 70px;order:-1}.C.m .hc{padding:26px 18px}.C.m h3{font-size:29px}.C.m .links{display:none}.C.m .nav{padding:12px 14px}.C.m .brand{font-size:16px}.C.m .b1{align-self:stretch;text-align:center}
 
+/* ---------- A2: Harbor Navy ---------- */
+.D{font-family:Inter;background:#081a33;color:#fff}
+.D .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid rgba(201,162,77,.35)}
+.D .brand{display:flex;align-items:center;gap:10px;font:600 20px "Cormorant Garamond";letter-spacing:.16em}
+.D .brand img{width:34px;border-radius:50%}
+.D .links{font-size:12px;display:flex;gap:18px;color:#cdd6e4}
+.D .hero{position:relative;height:400px;background:url(img/g2.webp) center/cover}
+.D .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,26,51,.96),rgba(8,26,51,.78) 45%,rgba(8,26,51,.25) 80%)}
+.D .hc{position:absolute;z-index:1;left:0;right:0;bottom:34px;text-align:center;padding:0 30px}
+.D .eye{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:#c9a24d}
+.D h3{font:600 46px/1.05 "Cormorant Garamond";margin:12px auto 16px;max-width:620px}
+.D .b1{display:inline-block;background:#c9a24d;color:#081a33;font:700 13px Inter;padding:12px 20px;border-radius:2px;margin:0 4px}
+.D .b2{display:inline-block;border:1px solid #c9a24d;color:#fff;font:600 13px Inter;padding:11px 18px;border-radius:2px;margin:0 4px}
+.D .strip{display:flex;justify-content:space-around;color:#c9a24d;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;padding:14px}
+.D.m .hero{height:440px}.D.m .hc{padding:0 16px}.D.m h3{font-size:31px}.D.m .b1,.D.m .b2{display:block;margin:0 0 10px}.D.m .links{display:none}.D.m .nav{padding:12px 14px}.D.m .brand{font-size:15px}
 .ask{background:#0b2346;color:#fff;border-radius:18px;padding:34px;margin:36px 0 60px;text-align:center}
 .ask h2{font:600 2rem "Cormorant Garamond";margin:0 0 10px}
 .ask p{color:#c9d3e3;max-width:640px;margin:0 auto 6px}
@@ -98,7 +98,7 @@
 <div class="wrap">
 
 <section class="dir">
-  <div class="dir-h"><span class="tag">Direction A</span><h2>Coastal Classic</h2></div>
+  <div class="dir-h"><span class="tag">Direction A</span><h2>Coastal Classic</h2><span class="rec">Our pick</span></div>
   <p class="feel">Navy, ivory and a touch of yacht-club yellow. Elegant serif headlines. Feels established, trusted, a little upscale: the builder the neighbors already use.</p>
   <div class="stage">
     <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="screen A">
@@ -116,7 +116,25 @@
 </section>
 
 <section class="dir">
-  <div class="dir-h"><span class="tag">Direction B</span><h2>Modern Marina</h2></div>
+  <div class="dir-h"><span class="tag">Direction B</span><h2>Harbor Navy</h2></div>
+  <p class="feel">The same classic feel as A, turned down to evening: deep navy, brass instead of yellow, centered serif headlines. Quieter and more formal, like a private yacht club.</p>
+  <div class="stage">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="screen D">
+      <div class="nav"><div class="brand"><img src="img/logo.webp" alt="">LOGAN MARINE</div><div class="links"><span>Docks &amp; Piers</span><span>Bulkheads</span><span>Our Work</span><span>About</span></div></div>
+      <div class="hero"><div class="hc"><div class="eye">Wilmington &amp; the Cape Fear coast</div><h3>Docks and piers built to outlast the storms.</h3><span class="b1">Get My Price</span><span class="b2">Book a Waterfront Consultation</span></div></div>
+      <div class="strip"><span>Since 2013</span><span>200+ jobs</span><span>Google 4.9</span><span>NC License 74511</span></div>
+    </div></div>
+    <div class="phone"><div class="screen D m">
+      <div class="nav"><div class="brand"><img src="img/logo.webp" alt="">LOGAN MARINE</div></div>
+      <div class="hero"><div class="hc"><div class="eye">Cape Fear coast</div><h3>Docks and piers built to outlast the storms.</h3><span class="b1">Get My Price</span><span class="b2">Book a Consultation</span></div></div>
+    </div></div>
+  </div>
+  <div class="meta"><div class="sw"><span style="background:#081a33"></span><span style="background:#ffffff"></span><span style="background:#c9a24d"></span><span style="background:#cdd6e4"></span></div>
+  <div class="type"><b style="font-family:'Cormorant Garamond';font-weight:600">Cormorant Garamond</b>headlines, with Inter for body text</div></div>
+</section>
+
+<section class="dir">
+  <div class="dir-h"><span class="tag">Direction C</span><h2>Modern Marina</h2></div>
   <p class="feel">Big full-screen drone photography, bold modern type, clean white space and a sea-glass accent. Feels like a high-end builder that's ahead of the rest.</p>
   <div class="stage">
     <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="screen B">
@@ -133,27 +151,11 @@
   <div class="type"><b style="font-family:Archivo;font-weight:800">Archivo Bold</b>headlines, with Work Sans for body text</div></div>
 </section>
 
-<section class="dir">
-  <div class="dir-h"><span class="tag">Direction C</span><h2>Lowcountry Craft</h2></div>
-  <p class="feel">Warm sand, teak brown and marsh green. Classic serif type and soft curves. Feels handcrafted and personal: a family company that builds every dock like it's their own.</p>
-  <div class="stage">
-    <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="screen C">
-      <div class="nav"><div class="brand"><img src="img/logo.webp" alt="">Logan Marine</div><div class="links"><span>Docks</span><span>Gazebos</span><span>Bulkheads</span><span>Our Story</span></div></div>
-      <div class="grid"><div class="hc"><div class="eye">Wilmington, North Carolina</div><h3>Your dock, built like it's our own.</h3><p>Thirteen years of piers, gazebos and boat lifts along the Cape Fear coast, built by our own crews.</p><span class="b1">Book a Waterfront Consultation</span><span class="b2">Or get your ballpark price</span></div><div class="pic"></div></div>
-      <div class="strip"><span>Since 2013</span><span>200+ waterfront jobs</span><span>Google 4.9 ★</span></div>
-    </div></div>
-    <div class="phone"><div class="screen C m">
-      <div class="nav"><div class="brand"><img src="img/logo.webp" alt="">Logan Marine</div></div>
-      <div class="grid"><div class="pic"></div><div class="hc"><div class="eye">Wilmington, NC</div><h3>Your dock, built like it's our own.</h3><span class="b1">Book a Consultation</span></div></div>
-    </div></div>
-  </div>
-  <div class="meta"><div class="sw"><span style="background:#23392f"></span><span style="background:#f3ece0"></span><span style="background:#a0683a"></span><span style="background:#d9ccb6"></span></div>
-  <div class="type"><b style="font-family:'Playfair Display';font-weight:700">Playfair Display</b>headlines, with Inter for body text</div></div>
-</section>
+
 
 <div class="ask">
   <h2>Which one feels like Logan Marine?</h2>
-  <p>Reply with A, B or C, or mix and match ("B's photos with A's colors"). Anything you love or hate on another builder's site helps too.</p>
+  <p>Reply with A, B or C, or mix and match ("A's layout with B's brass"). Anything you love or hate on another builder's site helps too.</p>
 </div>
 <p class="note">Design concepts only. Headlines and layout will be finalized in the full build.</p>
 </div>

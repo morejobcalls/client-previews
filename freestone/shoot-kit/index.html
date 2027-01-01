@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freestone Custom Decks — UGC Shoot Script</title>
+<style>
+  :root{
+    --ink:#1c2530;
+    --slate:#2f3e4e;
+    --muted:#6b7888;
+    --accent:#141414;       /* swap per brand */
+    --accent-soft:#f0f1f3;
+    --line:#e4e8ee;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px 80px;}
+  header{background:linear-gradient(135deg,#0f0f0f 0%,#2b2f36 100%);color:#fff;padding:48px 40px 40px;border-radius:6px;margin-top:32px;margin-bottom:36px;}
+  .brandrow{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .logo{width:104px;height:52px;border-radius:12px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;letter-spacing:-1px;}
+  .brandname{font-weight:700;font-size:17px;letter-spacing:.5px;text-transform:uppercase;}
+  .brandsub{font-size:12px;color:#aebccd;letter-spacing:2px;text-transform:uppercase;}
+  header h1{margin:0 0 10px;font-size:30px;line-height:1.2;letter-spacing:-.5px;}
+  header .lead{margin:0;color:#cfdae6;font-size:15px;max-width:600px;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:30px;font-size:12px;color:#e7eef5;}
+  .thesis{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 38px;font-size:14.5px;}
+  .thesis strong{color:var(--accent);}
+  section{margin:0 0 46px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:22px;}
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:-.3px;}
+  .sec-head .count{font-size:13px;color:var(--muted);font-weight:600;}
+  .sec-note{font-size:13px;color:var(--muted);margin:-12px 0 22px;}
+  .line{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 16px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 2px rgba(20,30,45,.04);}
+  .num{flex:0 0 auto;min-width:34px;height:34px;border-radius:7px;background:var(--slate);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .num.body{background:var(--accent);}
+  .num.cta{background:#d4860b;}
+  .line .body-text{flex:1;}
+  .label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .script{font-size:16.5px;line-height:1.5;color:var(--ink);}
+  .script em{color:var(--accent);font-style:italic;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
+  .panel h3{margin:0 0 10px;font-size:15px;}
+  .panel ul{margin:0;padding-left:18px;}
+  .panel li{margin-bottom:8px;font-size:14px;}
+  code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-size:12.5px;color:var(--slate);}
+  .mathbar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:8px;padding:18px;margin-bottom:22px;font-size:15px;}
+  .mathbar b{color:#ffd27a;font-size:20px;}
+  .copyblock{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px;background:var(--card);}
+  .copyblock .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:12px;}
+  .copyrow{margin-bottom:8px;font-size:14px;}
+  .copyrow b{color:var(--slate);}
+  /* Recording best-practices "start here" panel — ALWAYS include this, verbatim, on every client shoot doc */
+  .howto{background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:8px;padding:26px 28px;margin:0 0 34px;box-shadow:0 2px 8px rgba(20,30,45,.06);}
+  .howto .kicker{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px;}
+  .howto h2{margin:0 0 6px;font-size:22px;letter-spacing:-.3px;}
+  .howto .intro{font-size:14.5px;color:var(--slate);margin:0 0 22px;}
+  .howto .rule{border-top:1px solid var(--line);padding:16px 0 4px;}
+  .howto .rule:first-of-type{border-top:none;padding-top:4px;}
+  .howto .rule h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;}
+  .howto .rule h3 .tag2{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--slate);padding:2px 8px;border-radius:12px;}
+  .howto .rule h3 .tag2.hot{background:var(--accent);}
+  .howto ul{margin:0;padding-left:20px;}
+  .howto li{margin-bottom:7px;font-size:14px;line-height:1.5;}
+  .howto li b{color:var(--ink);}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:50px;border-top:1px solid var(--line);padding-top:20px;}
+  @media print{body{background:#fff;}.line,.panel,.copyblock{box-shadow:none;break-inside:avoid;}header{background:#23303d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.num,.mathbar,.thesis,.logo,.chip,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+  .logo img{width:100%;height:100%;object-fit:contain;display:block;}
+  code,.script,.copyrow{overflow-wrap:anywhere;}
+  html,body{overflow-x:hidden;}
+  @media (max-width:600px){.wrap{padding:0 16px 60px;}header{padding:28px 20px 24px;}header h1{font-size:24px;}.howto{padding:20px 18px;}.panel{padding:18px;}.line{padding:14px 12px;}.mathbar{font-size:13px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brandrow">
+      <div class="logo"><img src="data:image/png;base64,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" alt="Freestone Custom Decks"></div>
+      <div>
+        <div class="brandname">Freestone Custom Decks</div>
+        <div class="brandsub">Wasatch Front · Winter Video Scripts</div>
+      </div>
+    </div>
+    <h1>Mitch's Winter Scripts</h1>
+    <p class="lead">These are the scripts from our call: why winter is the time to build, you on video saying what your best ad already says, and the free 3D rendering. Have Madison film them this weekend if you can. The ready by spring ones only work for so long. Short on time? Film Hooks 1, 2, 6 and 7, all three bodies, and CTA 1 first.</p>
+    <div class="meta">
+      <span class="chip">📱 9:16 Vertical</span>
+      <span class="chip">🎙️ Talking Head</span>
+      <span class="chip">⏱️ 17 clips to record</span>
+      <span class="chip">🧩 28 possible ads</span>
+    </div>
+  </header>
+
+  <div class="howto">
+    <span class="kicker">📋 Read this first · 2 minutes</span>
+    <h2>How to record this (you've got this)</h2>
+    <p class="intro">You don't need to be a videographer or memorize anything. Set the phone up once, hit record, and work down the list. Follow the rules below and you'll nail it.</p>
+
+    <div class="rule">
+      <h3>🔊 Audio <span class="tag2 hot">Most important</span></h3>
+      <ul>
+        <li><b>This matters more than how the video looks.</b> Bad audio is the #1 thing that kills a clip — clear audio is the #1 thing that saves it.</li>
+        <li><b>Record somewhere quiet.</b> No fans, AC, TV, traffic, or wind. Big empty rooms echo — a normal furnished room sounds better.</li>
+        <li><b>Use a clip-on mic if you can.</b> Nothing tanks an ad faster than bad audio. If you don't have a mic, <a href="https://www.amazon.com/dp/B0DWKBWFCK" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">these are the ones I use</a>: inexpensive, great reviews, and they plug straight into your phone. You don't have to get these, any decent mic works, as long as the audio is clear.</li>
+        <li><b>Check your phone's port before you order.</b> That link is the <b>USB-C</b> version (iPhone 15 and newer, most Android phones). iPhone 14 or older uses <b>Lightning</b>, so pick the Lightning option on the same page. Order it now so it's there by the time you film.</li>
+        <li><b>No mic yet?</b> Wired earbuds with the built-in mic work, or keep the phone about an arm's length away, not across the room.</li>
+        <li><b>Test before you commit.</b> Record 10 seconds, play it back, make sure your voice is crisp — <b>then</b> record the rest.</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>📱 Shoot vertical</h3>
+      <ul>
+        <li><b>Hold the phone upright (portrait), never sideways.</b> If it's filmed horizontal we can't use it for Reels/Stories/TikTok.</li>
+        <li><b>Frame yourself from mid-chest up</b>, eyes in the upper third, a little space above your head.</li>
+        <li><b>Keep it steady.</b> Prop the phone against something or have someone hold it — no shaky, walking-and-talking handheld.</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>💡 Lighting</h3>
+      <ul>
+        <li><b>Light on your face, not behind you.</b> Face the window or the sun — never stand with a bright window/sky behind you (that turns you into a shadow).</li>
+        <li><b>Outdoors:</b> open shade or early-morning / late-afternoon light is gold. Avoid harsh midday sun that makes you squint and casts hard shadows.</li>
+        <li><b>Indoors:</b> face a window, add a lamp if it's dim. Even, natural light beats a dark "cinematic" look every time.</li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>🎬 Record modular (this is what makes it easy)</h3>
+      <ul>
+        <li><b>One recording is fine.</b> Say the name of each piece, pause, then say the line. We cut it up afterward.</li>
+        <li><b>Stay consistent the whole session</b> — same shirt, same spot, same framing — so any clip snaps together with any other. This is the secret to the 28-ad system.</li>
+        <li><b>Mess up? No problem.</b> Pause and start that sentence over.</li>
+        <li><b>Talk to one person</b> — imagine a neighbor across the fence, not "a camera." Real and natural beats polished. Pauses are totally fine.</li>
+        <li><b>Suggested order:</b> record every piece top to bottom — all 10 hooks, then the 3 bodies, then the 2 CTAs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="thesis"><strong>The whole message in one line:</strong> Winter is the smart time to build, and you get to see your deck in 3D before you spend a dollar.</div>
+
+  <section>
+    <div class="sec-head"><h2>🎬 Record it in one take</h2></div>
+    <div class="panel"><ul>
+      <li><b>One recording, top to bottom.</b> Before each piece, say its name out loud ("Hook 3", "Body B", "CTA 2"), pause one second, then go.</li>
+      <li><b>Flubbed a line?</b> Pause two seconds and start that sentence over. We keep the last clean take. No need to stop recording.</li>
+      <li><b>Record every piece:</b> all 10 hooks (Your town three times with the different towns), all 3 bodies, and both CTAs. We mix and match them into different ads, so we need them all.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>✅ Check these before you record</h2></div>
+    <div class="panel"><ul><li><b>The 3D rendering:</b> Every meeting gets one, designed with them right there. That has to be true when Andy or a new salesman runs the meeting too. If it isn&#x27;t yet, tell me before we run these.</li><li><b>&quot;We change it while you watch.&quot;</b> Body C. Keep it if you really make changes on the spot.</li><li><b>&quot;A number to sit on.&quot;</b> CTA 2. Keep it if everybody you meet with gets a price, even if they don&#x27;t hire you.</li><li><b>Ready by spring:</b> Only say it if a deck signed in January really gets built before spring. If you&#x27;re filling up, tell me and I&#x27;ll change the line.</li><li><b>&quot;We build all winter.&quot;</b> Footings and all? If hard freezes stop you some weeks, tell me and I&#x27;ll soften it.</li><li><b>&quot;Taken your deposit and gone quiet.&quot;</b> Hook 7. Only say it if you&#x27;ve heard that from homeowners out here. If you hear a different horror story more often, use that one.</li><li><b>The materials:</b> Body B says pressure-treated wood, composite, Trex, and PVC. Same list as your ad. Change it if that&#x27;s changed.</li><li><b>The towns:</b> Hook 10. Swap in whichever towns you want more work from.</li></ul></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>🎯 How to say it</h2></div>
+    <div class="panel"><ul>
+      <li><b>Talk to one neighbor</b>, not a crowd. Picture one homeowner you built for and say it to them.</li>
+      <li><b>Hooks: word for word.</b> We test them against each other, so the exact words matter.</li>
+      <li><b>Bodies: your own words.</b> Know the beats and tell it like you would in someone's driveway.</li>
+      <li><b>Always finish the CTA</b> with "Let's talk." Don't drop it to keep a clip short. It's the line that gets people to book.</li>
+      <li><b>Film outside on a finished deck or a job in progress. Coat on, snow on the ground is fine, that&#x27;s the point. For Body C, hold up the iPad with a 3D design on it.</b></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>🎣 Hooks</h2><span class="count">≤30 words each · record all 10 (+2 town takes)</span></div>
+    <p class="sec-note">The first line people hear. Say them word for word. You don't need to match hooks to bodies, we pair them up in editing.</p>
+    <div class="line"><div class="num">1</div><div class="body-text"><div class="label">Ready by spring · 23 words</div><div class="script">"Want a new deck ready for the first nice weekend of spring? Then the time to build it isn&#x27;t spring. It&#x27;s right now."</div></div></div>
+    <div class="line"><div class="num">2</div><div class="body-text"><div class="label">The spring rush · 24 words</div><div class="script">"Every deck builder on the Wasatch Front gets slammed the first warm week of March. Start now, and by then, yours is already done."</div></div></div>
+    <div class="line"><div class="num">3</div><div class="body-text"><div class="label">Half a summer · 24 words</div><div class="script">"Most people start their deck in spring and get half a summer on it. The ones who start in winter get the whole thing."</div></div></div>
+    <div class="line"><div class="num">4</div><div class="body-text"><div class="label">The winter myth · 26 words</div><div class="script">"There&#x27;s a myth around here that deck guys shut down for the winter. We don&#x27;t. And once you hear why, you might want to start now."</div></div></div>
+    <div class="line"><div class="num">5</div><div class="body-text"><div class="label">First warm Saturday · 23 words</div><div class="script">"Picture the first warm Saturday in April. Your neighbors are calling deck builders and getting told, June, maybe. You&#x27;re already sitting on yours."</div></div></div>
+    <div class="line"><div class="num">6</div><div class="body-text"><div class="label">See it first · 26 words</div><div class="script">"What if you could see your new deck before you spent a dime on it? At our first meeting, we design it with you in 3D."</div></div></div>
+    <div class="line"><div class="num">7</div><div class="body-text"><div class="label">Burned before · 28 words</div><div class="script">"If a contractor&#x27;s ever taken your deposit and gone quiet, you&#x27;re probably nervous to try again. We built this company to be the exact opposite of that guy."</div></div></div>
+    <div class="line"><div class="num">8</div><div class="body-text"><div class="label">Regret the builder · 17 words</div><div class="script">"Most people don&#x27;t regret the deck. They regret the builder. Here&#x27;s how to pick the right one."</div></div></div>
+    <div class="line"><div class="num">9</div><div class="body-text"><div class="label">Five figures · 21 words</div><div class="script">"If you&#x27;re about to spend five figures on a new deck along the Wasatch Front, hear this before you sign anything."</div></div></div>
+    <div class="line"><div class="num">10</div><div class="body-text"><div class="label">Your town (record 3 times) · 22 words</div><div class="script">"Lehi, Alpine, Draper. If you&#x27;ve been wanting a new deck, or the one you&#x27;ve got is falling apart, this one&#x27;s for you."</div><div class="label" style="margin-top:8px;text-transform:none;letter-spacing:0">Record this one 3 times: take 2 swap in <b>Sandy, South Jordan, Herriman</b>, take 3 swap in <b>Highland, American Fork, Saratoga Springs</b>. Swap in whichever towns you want the work from.</div></div></div>
+    </section>
+
+  <section>
+    <div class="sec-head"><h2>🥩 Bodies — "The Meat"</h2><span class="count">≤110 words each · record all 3</span></div>
+    <p class="sec-note">Body A is why winter is the time to build. Body B is your best ad, said out loud, so stay close to the words. Body C is the 3D rendering. Say A and C your own way.</p>
+    <div class="line"><div class="num body">A</div><div class="body-text"><div class="label">Why winter · 106 words</div><div class="script">"Here&#x27;s what happens every year. March hits, the first warm weekend, and everybody looks out at the backyard and says, let&#x27;s finally do the deck. So every builder on the Wasatch Front gets a wave of calls at the exact same time. Calendars fill up months out. You end up getting built in the middle of summer, and by the time it&#x27;s done, the season&#x27;s half gone. Start in the winter and none of that touches you. We build all winter. When spring hits, your deck isn&#x27;t under construction. It&#x27;s finished, and you&#x27;re out on it the first nice day. I&#x27;m Mitch, with Freestone Custom Decks."</div></div></div>
+    <div class="line"><div class="num body">B</div><div class="body-text"><div class="label">Who we are (your winning ad, on video) · 109 words</div><div class="script">"Hi, I&#x27;m Mitch Stowe, with Freestone Custom Decks. I&#x27;m a local deck builder here along the Wasatch Front. From pressure-treated wood to composite, Trex, and PVC, we do it all. Big or small project. I love what I do. Turning a backyard into a space you actually want to spend time in is my favorite part of the job. No pushy sales pitch. We find a time that works for you, we show up on time, and we walk you through every price so you understand exactly what you&#x27;re getting. A beautiful deck, the highest quality materials, at a fair price. And we do it right the first time."</div></div></div>
+    <div class="line"><div class="num body">C</div><div class="body-text"><div class="label">See it before we build it · 99 words</div><div class="script">"Here&#x27;s how the first meeting goes. We come out, walk your backyard, and take real measurements. Then we sit down with you and design your deck in 3D, right there. The size, the stairs, the railing, the color of the boards. You see your deck before you spend a dollar. Want to change something? We change it while you watch. Then we walk you through the price, so you understand every part of it. No pushy sales pitch. Most people have to guess what their deck is going to look like. You won&#x27;t. I&#x27;m Mitch, with Freestone Custom Decks."</div></div></div>
+    </section>
+
+  <section>
+    <div class="sec-head"><h2>📣 Calls To Action</h2><span class="count">≤34 words each · record both</span></div>
+    <div class="line"><div class="num cta">1</div><div class="body-text"><div class="label">Before spring · 33 words</div><div class="script">"Want it ready by spring? Tap Learn More and pick a time for your free custom design meeting and 3D rendering. You&#x27;ll see your dream deck before we ever build it. Let&#x27;s talk."</div></div></div>
+    <div class="line"><div class="num cta">2</div><div class="body-text"><div class="label">Worst case · 34 words</div><div class="script">"Tap Learn More and pick a time for your free custom design meeting. No pressure. Worst case, you get a 3D rendering of your dream deck and a number to sit on. Let&#x27;s talk."</div></div></div>
+    </section>
+
+  <section>
+    <div class="sec-head"><h2>🧩 How It Comes Together</h2></div>
+    <div class="mathbar">We pair the pieces that fit together into 28 different ads</div>
+    <div class="panel"><ul>
+      <li><b>Shoot order:</b> all hooks back-to-back (same wardrobe/spot), then bodies, then CTAs.</li>
+      <li><b>Consistency:</b> identical wardrobe/setting so any hook edits onto any body.</li>
+      <li><b>Delivery:</b> talk to one person, not a camera. Authentic beats polished.</li>
+      <li><b>Naming:</b> <code>FRE_W3D_H03</code> · <code>FRE_W3D_M01</code> · <code>FRE_W3D_CTA01</code> → <code>FRE_W3D_FIN_H03-M01-CTA01</code></li>
+      <li><b>Test plan:</b> hold body + CTA constant, rotate hooks first; lock winners, then test bodies.</li>
+    </ul></div>
+  </section>
+
+  
+
+  <footer>Freestone Custom Decks × MoreJobCalls.com</footer>
+
+</div>
+</body>
+</html>
